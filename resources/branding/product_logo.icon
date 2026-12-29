@@ -1,0 +1,19 @@
+// Copyright 2026 The Cirrus Authors
+// You can use, redistribute, and/or modify this source code under
+// the terms of the GPL-3.0 license that can be found in the LICENSE file.
+
+CANVAS_DIMENSIONS, 56,
+FILL_RULE_NONZERO,
+MOVE_TO, 14.5f, 43,
+CUBIC_TO, 7.5f, 43, 2.5f, 37.8f, 2.5f, 31.2f,
+CUBIC_TO, 2.5f, 25.6f, 6.4f, 20.9f, 11.8f, 20,
+CUBIC_TO, 13.8f, 12.6f, 20.4f, 7.5f, 28, 7.5f,
+CUBIC_TO, 35.8f, 7.5f, 42.2f, 12.6f, 44.2f, 20,
+CUBIC_TO, 49.6f, 20.9f, 53.5f, 25.6f, 53.5f, 31.2f,
+CUBIC_TO, 53.5f, 37.8f, 48.5f, 43, 41.5f, 43,
+CLOSE,
+MOVE_TO, 37.5f, 16.5f,
+LINE_TO, 25.2f, 23.2f,
+LINE_TO, 18.5f, 37.5f,
+LINE_TO, 30.8f, 30.8f,
+CLOSE

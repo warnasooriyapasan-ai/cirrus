@@ -1,0 +1,24 @@
+// Copyright 2026 The Cirrus Authors
+// You can use, redistribute, and/or modify this source code under
+// the terms of the GPL-3.0 license that can be found in the LICENSE file.
+
+CANVAS_DIMENSIONS, 256,
+NEW_PATH,
+PATH_COLOR_ARGB, 0xFF, 0x25, 0x63, 0xEB,
+ROUND_RECT, 0, 0, 256, 256, 64,
+NEW_PATH,
+FILL_RULE_NONZERO,
+PATH_COLOR_ARGB, 0xFF, 0xFB, 0xFC, 0xFF,
+MOVE_TO, 72, 190,
+CUBIC_TO, 44, 190, 24, 169, 24, 143,
+CUBIC_TO, 24, 121, 39, 102, 61, 98,
+CUBIC_TO, 69, 69, 95, 48, 128, 48,
+CUBIC_TO, 161, 48, 187, 69, 195, 98,
+CUBIC_TO, 217, 102, 232, 121, 232, 143,
+CUBIC_TO, 232, 169, 212, 190, 184, 190,
+CLOSE,
+MOVE_TO, 166, 84,
+LINE_TO, 117, 111,
+LINE_TO, 90, 168,
+LINE_TO, 139, 141,
+CLOSE

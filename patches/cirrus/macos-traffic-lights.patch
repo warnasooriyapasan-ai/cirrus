@@ -1,0 +1,130 @@
+--- a/ui/views/window/frame_caption_button.cc
++++ b/ui/views/window/frame_caption_button.cc
+@@ -10,6 +10,7 @@
+ 
+ #include "base/functional/bind.h"
+ #include "base/memory/raw_ptr.h"
++#include "build/build_config.h"
+ #include "cc/paint/paint_flags.h"
+ #include "ui/base/hit_test.h"
+ #include "ui/base/metadata/metadata_impl_macros.h"
+@@ -101,6 +102,15 @@ FrameCaptionButton::FrameCaptionButton(P
+   views::HighlightPathGenerator::Install(
+       this, std::make_unique<HighlightPathGenerator>(this));
+ 
++#if BUILDFLAG(IS_LINUX)
++  if (icon_ == CAPTION_BUTTON_ICON_CLOSE ||
++      icon_ == CAPTION_BUTTON_ICON_MINIMIZE ||
++      icon_ == CAPTION_BUTTON_ICON_MAXIMIZE_RESTORE) {
++    SetHasInkDropActionOnClick(false);
++    InkDrop::Get(this)->SetMode(views::InkDropHost::InkDropMode::OFF);
++  }
++#endif
++
+   // Do not flip the gfx::Canvas passed to the OnPaint() method. The snap left
+   // and snap right button icons should not be flipped. The other icons are
+   // horizontally symmetrical.
+@@ -305,6 +315,103 @@ void FrameCaptionButton::MaybeRefreshIco
+ }
+ 
+ void FrameCaptionButton::PaintButtonContents(gfx::Canvas* canvas) {
++#if BUILDFLAG(IS_LINUX)
++  if (icon_ == CAPTION_BUTTON_ICON_CLOSE ||
++      icon_ == CAPTION_BUTTON_ICON_MINIMIZE ||
++      icon_ == CAPTION_BUTTON_ICON_MAXIMIZE_RESTORE) {
++    const gfx::RectF bounds(GetMirroredRect(GetContentsBounds()));
++    const gfx::PointF center = bounds.CenterPoint();
++    constexpr float kRadius = 6.0f;
++    const bool hovered = GetState() == STATE_HOVERED;
++    const bool pressed = GetState() == STATE_PRESSED;
++    const bool show_color = paint_as_active_ || hovered || pressed;
++    const bool is_dark =
++        std::holds_alternative<BackgroundColor>(color_)
++            ? color_utils::IsDark(std::get<BackgroundColor>(color_))
++            : !color_utils::IsDark(GetIconColor());
++
++    SkColor fill_color = is_dark ? SkColorSetARGB(0x40, 0xFF, 0xFF, 0xFF)
++                                 : SkColorSetARGB(0x28, 0x00, 0x00, 0x00);
++    SkColor border_color = is_dark ? SkColorSetARGB(0x22, 0xFF, 0xFF, 0xFF)
++                                   : SkColorSetARGB(0x24, 0x00, 0x00, 0x00);
++    SkColor glyph_color = SK_ColorTRANSPARENT;
++
++    if (show_color) {
++      if (icon_ == CAPTION_BUTTON_ICON_CLOSE) {
++        fill_color = pressed ? SkColorSetRGB(0xE0, 0x44, 0x3E)
++                             : SkColorSetRGB(0xFF, 0x5F, 0x57);
++        border_color = SkColorSetARGB(0x38, 0xB8, 0x26, 0x20);
++        glyph_color = SkColorSetRGB(0x4D, 0x00, 0x00);
++      } else if (icon_ == CAPTION_BUTTON_ICON_MINIMIZE) {
++        fill_color = pressed ? SkColorSetRGB(0xDE, 0xA1, 0x23)
++                             : SkColorSetRGB(0xFE, 0xBC, 0x2E);
++        border_color = SkColorSetARGB(0x38, 0xB0, 0x7A, 0x0C);
++        glyph_color = SkColorSetRGB(0x99, 0x57, 0x00);
++      } else {
++        fill_color = pressed ? SkColorSetRGB(0x1A, 0xAB, 0x29)
++                             : SkColorSetRGB(0x28, 0xC8, 0x40);
++        border_color = SkColorSetARGB(0x38, 0x12, 0x86, 0x22);
++        glyph_color = SkColorSetRGB(0x00, 0x65, 0x00);
++      }
++    }
++
++    const float effective_alpha =
++        (GetEnabled() ? 1.0f : kDisabledButtonAlphaRatio) *
++        (alpha_ / 255.0f);
++
++    cc::PaintFlags fill_flags;
++    fill_flags.setAntiAlias(true);
++    fill_flags.setStyle(cc::PaintFlags::kFill_Style);
++    fill_flags.setColor(fill_color);
++    fill_flags.setAlphaf(SkColorGetA(fill_color) / 255.0f * effective_alpha);
++    canvas->DrawCircle(center, kRadius, fill_flags);
++
++    cc::PaintFlags border_flags;
++    border_flags.setAntiAlias(true);
++    border_flags.setStyle(cc::PaintFlags::kStroke_Style);
++    border_flags.setStrokeWidth(0.75f);
++    border_flags.setColor(border_color);
++    border_flags.setAlphaf(SkColorGetA(border_color) / 255.0f *
++                           effective_alpha);
++    canvas->DrawCircle(center, kRadius - 0.375f, border_flags);
++
++    if ((hovered || pressed) && glyph_color != SK_ColorTRANSPARENT) {
++      cc::PaintFlags glyph_flags;
++      glyph_flags.setAntiAlias(true);
++      glyph_flags.setStyle(cc::PaintFlags::kStroke_Style);
++      glyph_flags.setStrokeWidth(1.25f);
++      glyph_flags.setStrokeCap(cc::PaintFlags::kRound_Cap);
++      glyph_flags.setColor(glyph_color);
++      glyph_flags.setAlphaf(0.85f * effective_alpha);
++
++      if (icon_ == CAPTION_BUTTON_ICON_CLOSE) {
++        constexpr float d = 2.4f;
++        canvas->DrawLine(center + gfx::Vector2dF(-d, -d),
++                         center + gfx::Vector2dF(d, d), glyph_flags);
++        canvas->DrawLine(center + gfx::Vector2dF(d, -d),
++                         center + gfx::Vector2dF(-d, d), glyph_flags);
++      } else if (icon_ == CAPTION_BUTTON_ICON_MINIMIZE) {
++        constexpr float d = 3.0f;
++        canvas->DrawLine(center + gfx::Vector2dF(-d, 0.0f),
++                         center + gfx::Vector2dF(d, 0.0f), glyph_flags);
++      } else {
++        constexpr float d = 2.4f;
++        constexpr float a = 1.6f;
++        canvas->DrawLine(center + gfx::Vector2dF(-d, d),
++                         center + gfx::Vector2dF(d, -d), glyph_flags);
++        canvas->DrawLine(center + gfx::Vector2dF(d - a, -d),
++                         center + gfx::Vector2dF(d, -d), glyph_flags);
++        canvas->DrawLine(center + gfx::Vector2dF(d, -d),
++                         center + gfx::Vector2dF(d, -d + a), glyph_flags);
++        canvas->DrawLine(center + gfx::Vector2dF(-d, d),
++                         center + gfx::Vector2dF(-d + a, d), glyph_flags);
++        canvas->DrawLine(center + gfx::Vector2dF(-d, d),
++                         center + gfx::Vector2dF(-d, d - a), glyph_flags);
++      }
++    }
++    return;
++  }
++#endif
+   constexpr SkAlpha kHighlightVisibleOpacity = 0x14;
+   SkAlpha highlight_alpha = SK_AlphaTRANSPARENT;
+   if (hover_animation().is_animating()) {

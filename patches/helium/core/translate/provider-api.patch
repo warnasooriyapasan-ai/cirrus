@@ -1,0 +1,101 @@
+--- a/components/translate/core/browser/BUILD.gn
++++ b/components/translate/core/browser/BUILD.gn
+@@ -54,6 +54,8 @@ static_library("browser") {
+     "translate_url_fetcher.h",
+     "translate_url_util.cc",
+     "translate_url_util.h",
++    "translation_provider.cc",
++    "translation_provider.h",
+   ]
+ 
+   deps = [
+--- a/components/translate/core/common/translate_features.cc
++++ b/components/translate/core/common/translate_features.cc
+@@ -40,4 +40,6 @@ bool IsTranslateTriggerEnabled() {
+       kTranslateTrigger.name, base::FeatureList::OVERRIDE_ENABLE_FEATURE);
+ }
+ 
++BASE_FEATURE(kHeliumTranslate, base::FEATURE_DISABLED_BY_DEFAULT);
++
+ }  // namespace translate
+--- a/components/translate/core/common/translate_features.h
++++ b/components/translate/core/common/translate_features.h
+@@ -40,6 +40,9 @@ BASE_DECLARE_FEATURE(kPartialTranslateUs
+ BASE_DECLARE_FEATURE(kTranslateTrigger);
+ bool IsTranslateTriggerEnabled();
+ 
++// Enables translation through registered TranslationProviders.
++BASE_DECLARE_FEATURE(kHeliumTranslate);
++
+ }  // namespace translate
+ 
+ #endif  // COMPONENTS_TRANSLATE_CORE_COMMON_TRANSLATE_FEATURES_H_
+--- a/components/translate/core/browser/translate_client.h
++++ b/components/translate/core/browser/translate_client.h
+@@ -13,6 +13,7 @@
+ #include "components/language/core/browser/accept_languages_service.h"
+ #include "components/translate/core/browser/translate_prefs.h"
+ #include "components/translate/core/browser/translate_step.h"
++#include "components/translate/core/browser/translation_provider.h"
+ #include "components/translate/core/common/translate_errors.h"
+ 
+ class GURL;
+@@ -77,6 +78,16 @@ class TranslateClient {
+   // Reverts PDF translation.
+   virtual void RevertPdfTranslation() {}
+ 
++  // Asks the user whether to set up translating from |source_lang| to
++  // |target_lang| as |setup| describes. If they agree, runs |start_setup| and
++  // shows its progress until it's done.
++  virtual void ConfirmTranslationSetup(
++      const std::string& source_lang,
++      const std::string& target_lang,
++      const TranslationProvider::Setup& setup,
++      TranslationProvider::StartSetupCallback start_setup,
++      TranslationProvider::PrepareCallback callback) = 0;
++
+   // Returns true if Reading Mode is open.
+   virtual bool IsReadingModeOpen() const = 0;
+ };
+--- a/components/translate/core/browser/translate_pref_names.h
++++ b/components/translate/core/browser/translate_pref_names.h
+@@ -24,6 +24,9 @@ inline constexpr char kBlockedLanguages[
+ inline constexpr char kPrefNeverPromptSitesWithTime[] =
+     "translate_site_blocklist_with_time";
+ 
++// The ID of the TranslationProvider that the user picked.
++inline constexpr char kTranslationProvider[] = "helium.translate.provider";
++
+ // LINT.IfChange(DataRegion)
+ // The data region setting. 0: Unset, 1: US, 2: EU.
+ // Same value as chrome::prefs::kChromeDataRegionSetting.
+--- a/components/translate/core/browser/translate_prefs.cc
++++ b/components/translate/core/browser/translate_prefs.cc
+@@ -37,6 +37,7 @@
+ #include "components/strings/grit/components_locale_settings.h"
+ #include "components/translate/core/browser/translate_download_manager.h"
+ #include "components/translate/core/browser/translate_pref_names.h"
++#include "components/translate/core/browser/translation_provider.h"
+ #include "components/translate/core/common/translate_language_matcher.h"
+ #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
+ #include "ui/base/l10n/chromium_language_matcher.h"
+@@ -224,6 +225,7 @@ void TranslatePrefs::ResetToDefaults() {
+ #endif
+ 
+   prefs_->ClearPref(prefs::kOfferTranslateEnabled);
++  prefs_->ClearPref(prefs::kTranslationProvider);
+ }
+ 
+ // static
+@@ -964,6 +966,11 @@ void TranslatePrefs::RegisterProfilePref
+   registry->RegisterListPref(translate::prefs::kBlockedLanguages,
+                              TranslatePrefs::GetDefaultBlockedLanguages(),
+                              user_prefs::PrefRegistrySyncable::SYNCABLE_PREF);
++  // Not synced, since providers differ between platforms.
++  const TranslationProvider* default_provider = GetDefaultTranslationProvider();
++  registry->RegisterStringPref(
++      prefs::kTranslationProvider,
++      default_provider ? default_provider->GetId() : std::string());
+ #if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS)
+   registry->RegisterDictionaryPref(
+       kPrefTranslateAutoAlwaysCount,
