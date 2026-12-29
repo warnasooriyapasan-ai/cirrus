@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cirrus — Calm, macOS-Inspired Privacy Browser for Linux</title>
+  <meta name="description" content="Cirrus is a lightweight, privacy-focused, macOS Safari-inspired Chromium browser for Linux built on Helium. Pill UI, native C++ traffic lights, Frameless auto-hide, and zero telemetry." />
+  <meta property="og:title" content="Cirrus Browser for Linux" />
+  <meta property="og:description" content="A lightweight, privacy-focused, macOS-inspired Chromium browser for Linux — built on Helium." />
+  <meta property="og:image" content="assets/cirrus-logo.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Frosted Navigation -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <img src="assets/cirrus-logo.png" alt="Cirrus logo" class="brand-icon" width="28" height="28" />
+        <span class="brand-name">Cirrus</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#preview">Preview</a>
+        <a href="#features">Features</a>
+        <a href="#download">Download</a>
+        <a href="#credits">Open Source</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle Light/Dark theme" title="Toggle Light/Dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="https://github.com/warnasooriyapasan-ai/cirrus" class="icon-btn" target="_blank" rel="noopener" aria-label="Cirrus on GitHub" title="GitHub">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+            <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+          </svg>
+        </a>
+        <a href="#download" class="btn-nav">Download</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge" id="release-pill">
+          <span class="badge-dot"></span>
+          <span id="release-pill-text">Linux x86_64 · Chromium 159 · Based on Helium</span>
+        </div>
+
+        <img src="assets/cirrus-logo.png" alt="Cirrus Browser" class="hero-logo" width="96" height="96" />
+
+        <h1 class="hero-title">
+          Safari calm.<br />
+          <span class="gradient-text">Linux speed &amp; privacy.</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Cirrus is a lightweight, open-source Chromium browser for Linux built on
+          <strong>Helium</strong> — combining pill-shaped Safari elegance, native C++ macOS
+          traffic-light window controls, and Frameless auto-hide out of the box.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#download" class="btn-primary">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download for Linux
+          </a>
+          <a href="https://github.com/warnasooriyapasan-ai/cirrus" class="btn-secondary" target="_blank" rel="noopener">
+            View Source on GitHub
+          </a>
+        </div>
+
+        <p class="hero-meta">
+          Available as <code>.deb</code>, <code>AppImage</code>, and <code>.tar.xz</code> · GPL-3.0 Open Source · Zero telemetry
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Browser Preview -->
+    <section class="preview-section" id="preview">
+      <div class="container">
+        <div class="preview-controls">
+          <div class="segmented" role="group" aria-label="Preview layout mode">
+            <button type="button" class="seg-btn active" data-mode="dynamic">Dynamic Tabs</button>
+            <button type="button" class="seg-btn" data-mode="single">Single-Tab Compact</button>
+            <button type="button" class="seg-btn" data-mode="frameless">Frameless Auto-Hide</button>
+          </div>
+          <span class="preview-hint" id="preview-hint">Click tabs or switch modes to test Cirrus’s UI live</span>
+        </div>
+
+        <div class="browser-window" id="browser-window" data-mode="dynamic">
+          <div class="frameless-sensor" aria-hidden="true"></div>
+          <div class="browser-chrome" id="browser-chrome">
+            <!-- Top toolbar row -->
+            <div class="toolbar-row">
+              <div class="toolbar-left">
+                <div class="nav-group">
+                  <button type="button" class="tb-btn" aria-label="Back">‹</button>
+                  <button type="button" class="tb-btn" aria-label="Forward">›</button>
+                  <button type="button" class="tb-btn" aria-label="Reload">↻</button>
+                </div>
+              </div>
+
+              <div class="url-pill" id="url-pill">
+                <span class="url-badge" title="Secure connection">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4">
+                    <rect x="5" y="11" width="14" height="10" rx="2"/>
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                  </svg>
+                </span>
+                <span class="url-text" id="url-text">cirrus.start</span>
+                <span class="url-badge url-badge-right" title="Shield active">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/>
+                  </svg>
+                </span>
+              </div>
+
+              <div class="toolbar-right">
+                <button type="button" class="tb-btn" aria-label="Extensions">🧩</button>
+                <button type="button" class="tb-btn" aria-label="Menu">⋮</button>
+                <div class="traffic-lights" aria-label="Native macOS traffic-light window controls">
+                  <span class="tl tl-min" title="Minimize"><span>−</span></span>
+                  <span class="tl tl-max" title="Maximize"><span>⤢</span></span>
+                  <span class="tl tl-close" title="Close"><span>×</span></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dynamic pill tab strip -->
+            <div class="tabstrip-row" id="tabstrip-row">
+              <button type="button" class="tab-pill active" data-url="cirrus.start" data-view="start">
+                <img src="assets/favicon.png" alt="" width="14" height="14" class="tab-fav" />
+                <span>Start Page</span>
+              </button>
+              <button type="button" class="tab-pill" data-url="github.com" data-view="github">
+                <span class="tab-dot" style="background:#38bdf8"></span>
+                <span>warnasooriyapasan-ai/cirrus</span>
+              </button>
+              <button type="button" class="tab-pill" data-url="cirrus://settings" data-view="settings">
+                <span class="tab-dot" style="background:#a78bfa"></span>
+                <span>Cirrus Settings</span>
+              </button>
+              <button type="button" class="tab-add" id="tab-add" title="Dynamic tabs">+</button>
+            </div>
+          </div>
+
+          <!-- Simulated page viewport -->
+          <div class="browser-viewport">
+            <div class="vp-screen active" data-screen="start">
+              <div class="mock-start">
+                <div class="mock-search">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/>
+                  </svg>
+                  <span>Search or enter website name</span>
+                </div>
+                <div class="mock-fav-label">Favorites</div>
+                <div class="mock-favs">
+                  <div class="mock-tile"><div class="tile-sq" style="background:linear-gradient(135deg,#38bdf8,#2563eb)">G</div><span>GitHub</span></div>
+                  <div class="mock-tile"><div class="tile-sq" style="background:linear-gradient(135deg,#f43f5e,#e11d48)">Y</div><span>YouTube</span></div>
+                  <div class="mock-tile"><div class="tile-sq" style="background:linear-gradient(135deg,#10b981,#059669)">W</div><span>Wikipedia</span></div>
+                  <div class="mock-tile"><div class="tile-sq" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)">R</div><span>Reddit</span></div>
+                  <div class="mock-tile"><div class="tile-sq" style="background:linear-gradient(135deg,#f59e0b,#d97706)">H</div><span>Hacker News</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="vp-screen" data-screen="github">
+              <div class="mock-card-page">
+                <div class="mock-repo-head">
+                  <img src="assets/cirrus-logo.png" alt="" width="40" height="40" />
+                  <div>
+                    <strong>warnasooriyapasan-ai / cirrus</strong>
+                    <p>Lightweight, privacy-focused, macOS-inspired Chromium browser for Linux</p>
+                  </div>
+                </div>
+                <div class="mock-badges">
+                  <span>GPL-3.0</span>
+                  <span>Chromium 159</span>
+                  <span>Native Skia Traffic Lights</span>
+                  <span>Zero Telemetry</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="vp-screen" data-screen="settings">
+              <div class="mock-card-page">
+                <div class="mock-settings-title">Appearance Defaults in Cirrus</div>
+                <div class="mock-setting-row"><span>Dynamic tab layout</span><span class="pill-on">ON</span></div>
+                <div class="mock-setting-row"><span>Frameless auto-hide mode</span><span class="pill-on">ON</span></div>
+                <div class="mock-setting-row"><span>Centered pill address bar</span><span class="pill-on">ON</span></div>
+                <div class="mock-setting-row"><span>Minimal short URL display</span><span class="pill-on">ON</span></div>
+                <div class="mock-setting-row"><span>Native C++ traffic lights</span><span class="pill-on">BUILT-IN</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature Bento Grid -->
+    <section class="features-section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Designed to stay out of your way.</h2>
+          <p>Every visual detail is compiled directly into Chromium Views — no fragile userChrome hacks or external GTK themes.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="10" rx="5"/>
+                <circle cx="7" cy="12" r="2"/>
+                <line x1="11" y1="12" x2="17" y2="12"/>
+              </svg>
+            </div>
+            <h3>True Safari-Inspired Pill UI</h3>
+            <p>Full-pill address bar, circular inner URL badges, <code>16px</code> pill horizontal tabs, <code>14px</code> pill vertical tabs, and a soft <code>16px</code> omnibox dropdown — baked straight into C++ layout constants.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon card-icon-dots">
+              <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+            </div>
+            <h3>Native C++ Traffic Lights</h3>
+            <p>Drawn directly in Skia via <code>FrameCaptionButton</code>. Razor-sharp at 1x/2x HiDPI, adapts to Light &amp; Dark mode, and fades smoothly in Frameless mode with zero GTK3 flicker.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="16" rx="3"/>
+                <line x1="3" y1="9" x2="21" y2="9"/>
+              </svg>
+            </div>
+            <h3>Dynamic &amp; Frameless Defaults</h3>
+            <p>Starts in Dynamic layout with Frameless auto-hide, Centered address bar, and Minimal short URLs enabled — giving your web pages 100% of the viewport until you hover the top edge.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </div>
+            <h3>Private by Construction</h3>
+            <p>Built directly on Helium and ungoogled-chromium. Zero Google sign-in nag, zero telemetry, disabled upstream crash &amp; push endpoints, and full Chrome Web Store extension compatibility.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"/>
+                <polygon points="16 8 14 14 8 16 10 10 16 8"/>
+              </svg>
+            </div>
+            <h3>Bundled macOS Start Page</h3>
+            <p>Ships with a calm, lightweight MV3 Start Page with Favorites and backdrop presets. Prefer Bonjourr or another New Tab extension? Install it and it takes over seamlessly.</p>
+          </article>
+
+          <article class="bento-card bento-wide">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="4 17 10 11 4 5"/>
+                <line x1="12" y1="19" x2="20" y2="19"/>
+              </svg>
+            </div>
+            <h3>Runs Cleanly Side-by-Side</h3>
+            <p>Installs under <code>/opt/cirrus</code> with its own binary (<code>cirrus</code>), desktop ID (<code>io.github.warnasooriyapasan-ai.cirrus</code>), profile folder (<code>~/.config/cirrus</code>), and <code>cirrus://</code> URLs — never touching your Helium, Firefox, or Chromium data.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="download-section" id="download">
+      <div class="container">
+        <div class="section-head">
+          <h2>Download Cirrus for Linux</h2>
+          <p id="download-subtitle">Prebuilt <code>x86_64</code> / <code>amd64</code> packages built transparently on GitHub Actions.</p>
+        </div>
+
+        <div class="download-grid">
+          <div class="dl-card dl-featured">
+            <div class="dl-badge">Recommended for Debian / Ubuntu / Cutefish</div>
+            <h3>Debian Package (<code>.deb</code>)</h3>
+            <p>System integration, launcher icon, AppArmor profile, and clean <code>apt</code> uninstall.</p>
+            <a id="dl-deb" href="https://github.com/warnasooriyapasan-ai/cirrus-linux/releases" class="btn-primary dl-btn" target="_blank" rel="noopener">
+              Download .deb
+            </a>
+            <div class="code-box">
+              <code id="cmd-deb">sudo apt install ./cirrus-browser_*_amd64.deb</code>
+              <button type="button" class="copy-btn" data-copy="cmd-deb" title="Copy command">Copy</button>
+            </div>
+          </div>
+
+          <div class="dl-card">
+            <div class="dl-badge dl-badge-subtle">Universal Linux</div>
+            <h3>AppImage</h3>
+            <p>Single executable file that runs on Fedora, Arch, openSUSE, Ubuntu, and more.</p>
+            <a id="dl-appimage" href="https://github.com/warnasooriyapasan-ai/cirrus-linux/releases" class="btn-secondary dl-btn" target="_blank" rel="noopener">
+              Download AppImage
+            </a>
+            <div class="code-box">
+              <code id="cmd-appimage">chmod +x cirrus-*.AppImage &amp;&amp; ./cirrus-*.AppImage</code>
+              <button type="button" class="copy-btn" data-copy="cmd-appimage" title="Copy command">Copy</button>
+            </div>
+          </div>
+
+          <div class="dl-card">
+            <div class="dl-badge dl-badge-subtle">Portable Archive</div>
+            <h3>Binary Tarball (<code>.tar.xz</code>)</h3>
+            <p>Extract anywhere in your home directory — no root permissions required.</p>
+            <a id="dl-tarball" href="https://github.com/warnasooriyapasan-ai/cirrus-linux/releases" class="btn-secondary dl-btn" target="_blank" rel="noopener">
+              Download .tar.xz
+            </a>
+            <div class="code-box">
+              <code id="cmd-tar">tar -xf cirrus-*_linux.tar.xz &amp;&amp; ./cirrus-*/cirrus-wrapper</code>
+              <button type="button" class="copy-btn" data-copy="cmd-tar" title="Copy command">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="dl-footnote" id="dl-status">
+          Releases are published automatically on <a href="https://github.com/warnasooriyapasan-ai/cirrus-linux/releases" target="_blank" rel="noopener">GitHub Releases</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Open Source Credits -->
+    <section class="credits-section" id="credits">
+      <div class="container">
+        <div class="credits-card">
+          <div>
+            <h2>Built on Open Source</h2>
+            <p>
+              Cirrus is an independent, community-maintained fork of
+              <a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">Helium (<code>imputnet</code>)</a>,
+              which builds upon
+              <a href="https://github.com/ungoogled-software/ungoogled-chromium" target="_blank" rel="noopener">ungoogled-chromium</a>
+              and
+              <a href="https://www.chromium.org/" target="_blank" rel="noopener">The Chromium Project</a>.
+              All Cirrus code, patches, and branding are licensed under <strong>GPL-3.0</strong>, with upstream components retaining their original licenses (including BSD-3-Clause).
+            </p>
+          </div>
+          <div class="credits-links">
+            <a href="https://github.com/warnasooriyapasan-ai/cirrus" target="_blank" rel="noopener">Core Repo ↗</a>
+            <a href="https://github.com/warnasooriyapasan-ai/cirrus-linux" target="_blank" rel="noopener">Linux Packaging &amp; CI ↗</a>
+            <a href="https://github.com/warnasooriyapasan-ai/cirrus-linux/issues" target="_blank" rel="noopener">Report a Bug ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/cirrus-logo.png" alt="" width="20" height="20" />
+        <span>Cirrus Browser · GPL-3.0</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/warnasooriyapasan-ai/cirrus" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/warnasooriyapasan-ai/cirrus-linux/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/imputnet/helium" target="_blank" rel="noopener">Upstream Helium</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -5,6 +5,9 @@
     <p>
         A lightweight, privacy-focused, macOS-inspired Chromium browser for Linux — built on Helium.
     </p>
+    <p>
+        <a href="https://warnasooriyapasan-ai.github.io/cirrus/"><strong>Visit Cirrus Website →</strong></a>
+    </p>
 </div>
 
 ## Overview
