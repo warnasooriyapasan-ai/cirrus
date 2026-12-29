@@ -14,38 +14,87 @@
 
   // 2. Interactive Cirrus Browser preview
   const browserWin = document.getElementById('browser-window');
+  const browserChrome = document.getElementById('browser-chrome');
+  const framelessSensor = document.getElementById('frameless-sensor');
   const previewHint = document.getElementById('preview-hint');
   const segBtns = document.querySelectorAll('.seg-btn');
-  const tabPills = document.querySelectorAll('.tab-pill');
+  const tabStrip = document.getElementById('tabstrip-row');
+  const tabAdd = document.getElementById('tab-add');
   const urlText = document.getElementById('url-text');
   const screens = document.querySelectorAll('.vp-screen');
 
   const modeHints = {
     dynamic: 'Dynamic layout: expands a pill tab bar when multiple tabs are open',
     single: 'Single-tab compact: hides the tab strip for an ultra-clean Safari bar',
-    frameless: 'Frameless auto-hide: move your cursor over the browser window to reveal the bar',
+    frameless: 'Frameless auto-hide: hover the top edge of the browser window to reveal the toolbar',
+  };
+
+  let hideTimer = null;
+  const revealChrome = () => {
+    if (browserWin.getAttribute('data-mode') !== 'frameless') return;
+    clearTimeout(hideTimer);
+    browserWin.classList.add('chrome-revealed');
+  };
+  const scheduleHideChrome = () => {
+    if (browserWin.getAttribute('data-mode') !== 'frameless') return;
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => {
+      browserWin.classList.remove('chrome-revealed');
+    }, 240);
+  };
+
+  framelessSensor?.addEventListener('mouseenter', revealChrome);
+  browserChrome?.addEventListener('mouseenter', revealChrome);
+  framelessSensor?.addEventListener('mouseleave', scheduleHideChrome);
+  browserChrome?.addEventListener('mouseleave', scheduleHideChrome);
+
+  const setMode = (mode) => {
+    clearTimeout(hideTimer);
+    segBtns.forEach((b) => b.classList.toggle('active', b.dataset.mode === mode));
+    browserWin.setAttribute('data-mode', mode);
+    previewHint.textContent = modeHints[mode] || '';
+    if (mode === 'frameless') {
+      browserWin.classList.add('chrome-revealed');
+      hideTimer = setTimeout(() => browserWin.classList.remove('chrome-revealed'), 950);
+    } else {
+      browserWin.classList.remove('chrome-revealed');
+    }
   };
 
   segBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const mode = btn.dataset.mode;
-      segBtns.forEach((b) => b.classList.toggle('active', b === btn));
-      browserWin.setAttribute('data-mode', mode);
-      previewHint.textContent = modeHints[mode] || '';
-      if (mode === 'frameless') {
-        browserWin.classList.add('chrome-revealed');
-        setTimeout(() => browserWin.classList.remove('chrome-revealed'), 900);
-      }
-    });
+    btn.addEventListener('click', () => setMode(btn.dataset.mode));
   });
 
-  tabPills.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      tabPills.forEach((t) => t.classList.toggle('active', t === tab));
-      urlText.textContent = tab.dataset.url || 'cirrus.start';
-      const target = tab.dataset.view;
-      screens.forEach((s) => s.classList.toggle('active', s.dataset.screen === target));
-    });
+  const activateTab = (tab) => {
+    tabStrip.querySelectorAll('.tab-pill').forEach((t) => t.classList.toggle('active', t === tab));
+    urlText.textContent = tab.dataset.url || 'cirrus.start';
+    const target = tab.dataset.view || 'start';
+    screens.forEach((s) => s.classList.toggle('active', s.dataset.screen === target));
+  };
+
+  tabStrip?.addEventListener('click', (e) => {
+    const tab = e.target.closest('.tab-pill');
+    if (tab) activateTab(tab);
+  });
+
+  let extraTabCount = 0;
+  tabAdd?.addEventListener('click', () => {
+    if (browserWin.getAttribute('data-mode') === 'single') {
+      setMode('dynamic');
+    }
+    if (extraTabCount >= 2) {
+      activateTab(tabStrip.querySelector('.tab-pill'));
+      return;
+    }
+    extraTabCount += 1;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tab-pill';
+    btn.dataset.url = 'cirrus.start';
+    btn.dataset.view = 'start';
+    btn.innerHTML = `<img src="assets/favicon.png" alt="" width="14" height="14" class="tab-fav" /><span>New Tab ${extraTabCount}</span>`;
+    tabStrip.insertBefore(btn, tabAdd);
+    activateTab(btn);
   });
 
   // 3. Copy-to-clipboard install commands

@@ -64,7 +64,7 @@
           <span id="release-pill-text">Linux x86_64 · Chromium 159 · Based on Helium</span>
         </div>
 
-        <img src="assets/cirrus-logo.png" alt="Cirrus Browser" class="hero-logo" width="96" height="96" />
+        <img src="assets/cirrus-logo.png" alt="Cirrus Browser" class="hero-logo" width="90" height="90" />
 
         <h1 class="hero-title">
           Safari calm.<br />
@@ -106,45 +106,89 @@
             <button type="button" class="seg-btn" data-mode="single">Single-Tab Compact</button>
             <button type="button" class="seg-btn" data-mode="frameless">Frameless Auto-Hide</button>
           </div>
-          <span class="preview-hint" id="preview-hint">Click tabs or switch modes to test Cirrus’s UI live</span>
+          <span class="preview-hint" id="preview-hint">Click tabs, press +, or switch modes to test Cirrus’s UI live</span>
         </div>
 
         <div class="browser-window" id="browser-window" data-mode="dynamic">
-          <div class="frameless-sensor" aria-hidden="true"></div>
+          <div class="frameless-sensor" id="frameless-sensor" aria-hidden="true"></div>
+          <div class="frameless-cue" aria-hidden="true">
+            <span></span>
+            Hover top edge to reveal toolbar
+          </div>
+
           <div class="browser-chrome" id="browser-chrome">
             <!-- Top toolbar row -->
             <div class="toolbar-row">
               <div class="toolbar-left">
+                <div class="traffic-lights" aria-label="Native macOS traffic-light window controls">
+                  <span class="tl tl-close" title="Close">
+                    <svg viewBox="0 0 8 8" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                      <line x1="1.5" y1="1.5" x2="6.5" y2="6.5"/>
+                      <line x1="6.5" y1="1.5" x2="1.5" y2="6.5"/>
+                    </svg>
+                  </span>
+                  <span class="tl tl-min" title="Minimize">
+                    <svg viewBox="0 0 8 8" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                      <line x1="1.2" y1="4" x2="6.8" y2="4"/>
+                    </svg>
+                  </span>
+                  <span class="tl tl-max" title="Maximize">
+                    <svg viewBox="0 0 8 8" width="6" height="6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="1.6" y1="6.4" x2="6.4" y2="1.6"/>
+                      <polyline points="4.2 1.6 6.4 1.6 6.4 3.8"/>
+                      <polyline points="3.8 6.4 1.6 6.4 1.6 4.2"/>
+                    </svg>
+                  </span>
+                </div>
+
                 <div class="nav-group">
-                  <button type="button" class="tb-btn" aria-label="Back">‹</button>
-                  <button type="button" class="tb-btn" aria-label="Forward">›</button>
-                  <button type="button" class="tb-btn" aria-label="Reload">↻</button>
+                  <button type="button" class="tb-btn" aria-label="Back" title="Back">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="15 18 9 12 15 6"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="tb-btn" aria-label="Forward" title="Forward">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                  </button>
+                  <button type="button" class="tb-btn" aria-label="Reload" title="Reload">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                      <polyline points="21 3 21 9 15 9"/>
+                    </svg>
+                  </button>
                 </div>
               </div>
 
               <div class="url-pill" id="url-pill">
                 <span class="url-badge" title="Secure connection">
-                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="5" y="11" width="14" height="10" rx="2"/>
                     <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
                   </svg>
                 </span>
                 <span class="url-text" id="url-text">cirrus.start</span>
-                <span class="url-badge url-badge-right" title="Shield active">
-                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2">
+                <span class="url-badge url-badge-right" title="Privacy shield active">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/>
                   </svg>
                 </span>
               </div>
 
               <div class="toolbar-right">
-                <button type="button" class="tb-btn" aria-label="Extensions">🧩</button>
-                <button type="button" class="tb-btn" aria-label="Menu">⋮</button>
-                <div class="traffic-lights" aria-label="Native macOS traffic-light window controls">
-                  <span class="tl tl-min" title="Minimize"><span>−</span></span>
-                  <span class="tl tl-max" title="Maximize"><span>⤢</span></span>
-                  <span class="tl tl-close" title="Close"><span>×</span></span>
-                </div>
+                <button type="button" class="tb-btn" aria-label="Extensions" title="Extensions">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/>
+                  </svg>
+                </button>
+                <button type="button" class="tb-btn" aria-label="Menu" title="Menu">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+                    <circle cx="12" cy="5.5" r="1.7"/>
+                    <circle cx="12" cy="12" r="1.7"/>
+                    <circle cx="12" cy="18.5" r="1.7"/>
+                  </svg>
+                </button>
               </div>
             </div>
 
@@ -162,7 +206,12 @@
                 <span class="tab-dot" style="background:#a78bfa"></span>
                 <span>Cirrus Settings</span>
               </button>
-              <button type="button" class="tab-add" id="tab-add" title="Dynamic tabs">+</button>
+              <button type="button" class="tab-add" id="tab-add" aria-label="New tab" title="Open new tab">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </button>
             </div>
           </div>
 
@@ -171,18 +220,45 @@
             <div class="vp-screen active" data-screen="start">
               <div class="mock-start">
                 <div class="mock-search">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                     <circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/>
                   </svg>
                   <span>Search or enter website name</span>
                 </div>
-                <div class="mock-fav-label">Favorites</div>
-                <div class="mock-favs">
-                  <div class="mock-tile"><div class="tile-sq" style="background:linear-gradient(135deg,#38bdf8,#2563eb)">G</div><span>GitHub</span></div>
-                  <div class="mock-tile"><div class="tile-sq" style="background:linear-gradient(135deg,#f43f5e,#e11d48)">Y</div><span>YouTube</span></div>
-                  <div class="mock-tile"><div class="tile-sq" style="background:linear-gradient(135deg,#10b981,#059669)">W</div><span>Wikipedia</span></div>
-                  <div class="mock-tile"><div class="tile-sq" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)">R</div><span>Reddit</span></div>
-                  <div class="mock-tile"><div class="tile-sq" style="background:linear-gradient(135deg,#f59e0b,#d97706)">H</div><span>Hacker News</span></div>
+                <div class="mock-fav-wrap">
+                  <div class="mock-fav-label">Favorites</div>
+                  <div class="mock-favs">
+                    <div class="mock-tile">
+                      <div class="tile-sq" style="background:linear-gradient(145deg,#334155,#0f172a)">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                      </div>
+                      <span>GitHub</span>
+                    </div>
+                    <div class="mock-tile">
+                      <div class="tile-sq" style="background:linear-gradient(145deg,#fb7185,#e11d48)">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><polygon points="9 7 19 12 9 17"/></svg>
+                      </div>
+                      <span>YouTube</span>
+                    </div>
+                    <div class="mock-tile">
+                      <div class="tile-sq" style="background:linear-gradient(145deg,#38bdf8,#2563eb)">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+                      </div>
+                      <span>Wikipedia</span>
+                    </div>
+                    <div class="mock-tile">
+                      <div class="tile-sq" style="background:linear-gradient(145deg,#34d399,#059669)">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                      </div>
+                      <span>Docs</span>
+                    </div>
+                    <div class="mock-tile">
+                      <div class="tile-sq" style="background:linear-gradient(145deg,#fbbf24,#d97706)">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                      </div>
+                      <span>News</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -190,7 +266,7 @@
             <div class="vp-screen" data-screen="github">
               <div class="mock-card-page">
                 <div class="mock-repo-head">
-                  <img src="assets/cirrus-logo.png" alt="" width="40" height="40" />
+                  <img src="assets/cirrus-logo.png" alt="" width="42" height="42" />
                   <div>
                     <strong>warnasooriyapasan-ai / cirrus</strong>
                     <p>Lightweight, privacy-focused, macOS-inspired Chromium browser for Linux</p>
@@ -220,7 +296,7 @@
       </div>
     </section>
 
-    <!-- Feature Bento Grid -->
+    <!-- Feature Bento Grid (Balanced 2+1 / 1+2 / 2+1) -->
     <section class="features-section" id="features">
       <div class="container">
         <div class="section-head">
@@ -257,10 +333,10 @@
               </svg>
             </div>
             <h3>Dynamic &amp; Frameless Defaults</h3>
-            <p>Starts in Dynamic layout with Frameless auto-hide, Centered address bar, and Minimal short URLs enabled — giving your web pages 100% of the viewport until you hover the top edge.</p>
+            <p>Starts in Dynamic layout with Frameless auto-hide, Centered address bar, and Minimal short URLs enabled — giving web pages the full viewport until you hover the top edge.</p>
           </article>
 
-          <article class="bento-card">
+          <article class="bento-card bento-wide">
             <div class="card-icon">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/>
@@ -268,18 +344,7 @@
               </svg>
             </div>
             <h3>Private by Construction</h3>
-            <p>Built directly on Helium and ungoogled-chromium. Zero Google sign-in nag, zero telemetry, disabled upstream crash &amp; push endpoints, and full Chrome Web Store extension compatibility.</p>
-          </article>
-
-          <article class="bento-card">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="9"/>
-                <polygon points="16 8 14 14 8 16 10 10 16 8"/>
-              </svg>
-            </div>
-            <h3>Bundled macOS Start Page</h3>
-            <p>Ships with a calm, lightweight MV3 Start Page with Favorites and backdrop presets. Prefer Bonjourr or another New Tab extension? Install it and it takes over seamlessly.</p>
+            <p>Built directly on Helium and ungoogled-chromium. Zero Google sign-in nag, zero telemetry, disabled upstream crash and push endpoints, and full Chrome Web Store extension compatibility.</p>
           </article>
 
           <article class="bento-card bento-wide">
@@ -291,6 +356,17 @@
             </div>
             <h3>Runs Cleanly Side-by-Side</h3>
             <p>Installs under <code>/opt/cirrus</code> with its own binary (<code>cirrus</code>), desktop ID (<code>io.github.warnasooriyapasan-ai.cirrus</code>), profile folder (<code>~/.config/cirrus</code>), and <code>cirrus://</code> URLs — never touching your Helium, Firefox, or Chromium data.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9"/>
+                <polygon points="16 8 14 14 8 16 10 10 16 8"/>
+              </svg>
+            </div>
+            <h3>Bundled macOS Start Page</h3>
+            <p>Ships with a calm MV3 Start Page with Favorites and backdrop presets. Prefer Bonjourr or another New Tab extension? Install it and it takes over seamlessly.</p>
           </article>
         </div>
       </div>
@@ -306,7 +382,7 @@
 
         <div class="download-grid">
           <div class="dl-card dl-featured">
-            <div class="dl-badge">Recommended for Debian / Ubuntu / Cutefish</div>
+            <div class="dl-badge">Recommended · Debian / Ubuntu / Cutefish</div>
             <h3>Debian Package (<code>.deb</code>)</h3>
             <p>System integration, launcher icon, AppArmor profile, and clean <code>apt</code> uninstall.</p>
             <a id="dl-deb" href="https://github.com/warnasooriyapasan-ai/cirrus-linux/releases" class="btn-primary dl-btn" target="_blank" rel="noopener">
